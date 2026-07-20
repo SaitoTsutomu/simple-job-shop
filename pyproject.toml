@@ -1,0 +1,82 @@
+[project]
+authors = [
+  {name = "Saito Tsutomu", email = "tsutomu7@hotmail.co.jp"},
+]
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Programming Language :: Python",
+  "Topic :: Software Development",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "ortools>=9.15",
+]
+description = "Solve job shop problem or flow shop problem"
+license = "Apache-2.0"
+license-files = ["LICENSE*"]
+name = "simple-job-shop"
+readme = "README.md"
+requires-python = ">=3.14"
+version = "0.1.1"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.1.1",
+]
+
+[project.urls]
+homepage = "https://github.com/SaitoTsutomu/simple-job-shop"
+
+[tool.taskipy.tasks]
+jupyter = "uv run jupyter lab -y nbs"
+lint = "pyrefly check src && ruff check"
+test = "uv run pytest --disable-warnings"
+
+[tool.uv]
+exclude-newer = "3 days"
+
+[[tool.uv.index]]
+default = true
+url = "https://pypi.flatt.tech/simple/"
+
+[tool.pytest.ini_options]
+norecursedirs = ["nbs"]
+pythonpath = ["src"]
+
+[tool.pyrefly]
+project-includes = ["src"]
+site-package-path = [".venv/lib/python3.14/site-packages"]
+
+[tool.pyrefly.errors]
+bad-argument-type = false
+
+[tool.ruff]
+extend-exclude = ["manage.py", "migrations"]
+src = ["src"]
+
+[tool.ruff.lint]
+ignore = [
+  "ANN401",
+  "COM812",
+  "CPY",
+  "D10",
+  "D203",
+  "D213",
+  "D400",
+  "D415",
+  "DOC",
+  "E501",
+  "PLR2004",
+]
+preview = true
+select = ["ALL"]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"*/tests/*.py" = ["S101"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[build-system]
+build-backend = "uv_build"
+requires = ["uv_build>=0.11.28,<0.12.0"]
